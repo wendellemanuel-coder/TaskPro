@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskPro | Sistema Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+    <h2>Task<span>Pro</span></h2>
+    <p class="subtitulo">GESTÃO ESCOLAR</p>
+    <button class="menu ativo" data-page="dashboard">🏠 Dashboard</button>
+    <button class="menu" data-page="alunos">👨‍🎓 Alunos</button>
+    <button class="menu" data-page="professores">👨‍🏫 Professores</button>
+    <button class="menu" data-page="disciplinas">📚 Disciplinas</button>
+    <button class="menu" data-page="notas">📝 Notas</button>
+    <button class="menu" data-page="tarefas">📋 Tarefas</button>
+    <div class="sidebar-footer">TaskPro © 2026</div>
+</div>
+
+<main class="conteudo">
+    <header>
+        <div>
+            <h1 id="titulo">Dashboard</h1>
+            <p>Bem-vindo ao painel de gestão escolar!</p>
+        </div>
+        <div class="perfil">TP</div>
+    </header>
+
+    <section id="dashboard" class="pagina ativa">
+        <div class="cards">
+            <div class="card"><p>Total de alunos</p><h2 id="totalAlunos">0</h2><span>Alunos cadastrados</span></div>
+            <div class="card"><p>Professores</p><h2 id="totalProfessores">0</h2><span>Professores cadastrados</span></div>
+            <div class="card"><p>Disciplinas</p><h2 id="totalDisciplinas">0</h2><span>Matérias cadastradas</span></div>
+            <div class="card"><p>Tarefas pendentes</p><h2 id="totalTarefas">0</h2><span>Atividades em aberto</span></div>
+        </div>
+        <div class="painel">
+            <h2>Sobre o TaskPro</h2>
+            <p>O TaskPro é uma plataforma de organização escolar criada para facilitar o gerenciamento de alunos, professores, disciplinas, notas e atividades.</p>
+        </div>
+        <div class="painel">
+            <h2>Acesso rápido</h2>
+            <div class="atalhos">
+                <button onclick="abrirPagina('alunos')">+ Cadastrar aluno</button>
+                <button onclick="abrirPagina('professores')">+ Cadastrar professor</button>
+                <button onclick="abrirPagina('tarefas')">+ Nova tarefa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="alunos" class="pagina">
+        <div class="painel">
+            <h2>Cadastrar aluno</h2>
+            <form id="formAluno">
+                <input id="nomeAluno" placeholder="Nome completo" required>
+                <input id="turmaAluno" placeholder="Turma (ex: 2º A)" required>
+                <input id="emailAluno" type="email" placeholder="E-mail" required>
+                <button type="submit">Cadastrar aluno</button>
+            </form>
+        </div>
+        <div class="painel">
+            <h2>Lista de alunos</h2>
+            <input id="buscarAluno" placeholder="Pesquisar aluno...">
+            <div class="tabela">
+                <table>
+                    <thead><tr><th>Nome</th><th>Turma</th><th>E-mail</th><th>Ação</th></tr></thead>
+                    <tbody id="listaAlunos"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="professores" class="pagina">
+        <div class="painel">
+            <h2>Cadastrar professor</h2>
+            <form id="formProfessor">
+                <input id="nomeProfessor" placeholder="Nome do professor" required>
+                <input id="materiaProfessor" placeholder="Disciplina" required>
+                <input id="emailProfessor" type="email" placeholder="E-mail" required>
+                <button type="submit">Cadastrar professor</button>
+            </form>
+        </div>
+        <div class="painel">
+            <h2>Professores cadastrados</h2>
+            <div class="tabela">
+                <table>
+                    <thead><tr><th>Nome</th><th>Disciplina</th><th>E-mail</th><th>Ação</th></tr></thead>
+                    <tbody id="listaProfessores"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="disciplinas" class="pagina">
+        <div class="painel">
+            <h2>Adicionar disciplina</h2>
+            <form id="formDisciplina">
+                <input id="nomeDisciplina" placeholder="Nome da disciplina" required>
+                <input id="cargaDisciplina" type="number" min="1" placeholder="Carga horária (horas)" required>
+                <button type="submit">Adicionar disciplina</button>
+            </form>
+        </div>
+        <div class="painel">
+            <h2>Disciplinas cadastradas</h2>
+            <div id="listaDisciplinas" class="lista"></div>
+        </div>
+    </section>
+
+    <section id="notas" class="pagina">
+        <div class="painel">
+            <h2>Lançamento de notas</h2>
+            <form id="formNota">
+                <select id="alunoNota" required><option value="">Selecione o aluno</option></select>
+                <select id="disciplinaNota" required><option value="">Selecione a disciplina</option></select>
+                <input id="valorNota" type="number" min="0" max="10" step="0.1" placeholder="Nota de 0 a 10" required>
+                <button type="submit">Salvar nota</button>
+            </form>
+        </div>
+        <div class="painel">
+            <h2>Boletim escolar</h2>
+            <div class="tabela">
+                <table>
+                    <thead><tr><th>Aluno</th><th>Disciplina</th><th>Nota</th><th>Situação</th><th>Ação</th></tr></thead>
+                    <tbody id="listaNotas"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarefas" class="pagina">
+        <div class="painel">
+            <h2>Criar atividade escolar</h2>
+            <form id="formTarefa">
+                <input id="nomeTarefa" placeholder="Nome da atividade" required>
+                <input id="dataTarefa" type="date" required>
+                <textarea id="descricaoTarefa" placeholder="Descrição da atividade"></textarea>
+                <button type="submit">Adicionar atividade</button>
+            </form>
+        </div>
+        <div class="painel">
+            <h2>Lista de atividades</h2>
+            <div id="listaTarefas" class="lista"></div>
+        </div>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
